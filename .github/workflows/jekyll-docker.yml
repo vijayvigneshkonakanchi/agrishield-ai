@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriShield AI | Farmer Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <div class="brand">
+
+        <div class="brand-logo">🌾</div>
+
+        <div>
+            <h2>AgriShield <span>AI</span></h2>
+            <small>Smart farming assistant</small>
+        </div>
+
+    </div>
+
+    <nav>
+        <a href="#dashboard">Home</a>
+        <a href="#scanner">Scan Crop</a>
+        <a href="#assistant">AI Assistant</a>
+        <a href="#weather">Weather</a>
+    </nav>
+
+    <button class="nav-language" onclick="openAssistant()">
+        🎙️ Assistant
+    </button>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            🌱 AI FOR CLIMATE-RESILIENT FARMING
+        </div>
+
+        <h1>
+            Protect your crop.<br>
+            <span>Grow with confidence.</span>
+        </h1>
+
+        <p>
+            Take a crop photo, describe the problem in your own language,
+            and receive simple farming guidance based on crop health
+            and weather conditions.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="primary-btn" onclick="scrollToScanner()">
+                📷 Scan My Crop
+            </button>
+
+            <button class="secondary-btn" onclick="openAssistant()">
+                🎙️ Ask AI Assistant
+            </button>
+
+        </div>
+
+        <div class="trust-row">
+
+            <div>
+                <b>🌾</b>
+                <span>Crop Health</span>
+            </div>
+
+            <div>
+                <b>🌦️</b>
+                <span>Weather Smart</span>
+            </div>
+
+            <div>
+                <b>🗣️</b>
+                <span>3 Languages</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-art">
+
+        <div class="sun"></div>
+
+        <div class="grain grain1">🌾</div>
+        <div class="grain grain2">🌾</div>
+
+        <div class="hero-phone">
+
+            <div class="phone-top">
+                <span>AgriShield</span>
+                <span>● LIVE</span>
+            </div>
+
+            <div class="phone-image">
+                🌿
+            </div>
+
+            <div class="phone-result">
+
+                <div>
+                    <small>AI CROP CHECK</small>
+                    <h3>Crop looks healthy</h3>
+                </div>
+
+                <div class="health-circle">
+                    92
+                </div>
+
+            </div>
+
+            <div class="phone-weather">
+                <span>☀️ 29°C</span>
+                <span>💧 72%</span>
+                <span>🌧️ 20%</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<main id="dashboard">
+
+<!-- OVERVIEW -->
+
+<section class="section-head">
+
+    <div>
+        <span class="eyebrow">FARM OVERVIEW</span>
+        <h2>Your farm at a glance</h2>
+        <p>Quick information to help you make better decisions.</p>
+    </div>
+
+    <div class="online">
+        <i></i> AI system ready
+    </div>
+
+</section>
+
+
+<section class="overview-grid">
+
+    <div class="overview-card">
+
+        <div class="icon green">🌱</div>
+
+        <span>Crop Health</span>
+
+        <strong>87%</strong>
+
+        <small>Healthy conditions</small>
+
+        <div class="mini-progress">
+            <div style="width:87%"></div>
+        </div>
+
+    </div>
+
+
+    <div class="overview-card">
+
+        <div class="icon yellow">🌦️</div>
+
+        <span>Rain Probability</span>
+
+        <strong>20%</strong>
+
+        <small>Next 6 hours</small>
+
+        <div class="mini-progress yellow-progress">
+            <div style="width:20%"></div>
+        </div>
+
+    </div>
+
+
+    <div class="overview-card">
+
+        <div class="icon green">🐛</div>
+
+        <span>Pest Risk</span>
+
+        <strong>Medium</strong>
+
+        <small>Monitor your crop</small>
+
+        <div class="risk-pill">
+            ⚠️ Monitor
+        </div>
+
+    </div>
+
+
+    <div class="overview-card">
+
+        <div class="icon yellow">💧</div>
+
+        <span>Spray Window</span>
+
+        <strong>6–8 AM</strong>
+
+        <small>Tomorrow</small>
+
+        <div class="safe-pill">
+            ✓ Suitable
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WEATHER -->
+
+<section id="weather">
+
+    <div class="section-head">
+
+        <div>
+            <span class="eyebrow">LIVE WEATHER</span>
+            <h2>Weather before you act</h2>
+            <p>Spraying and irrigation decisions should consider upcoming weather.</p>
+        </div>
+
+        <button class="location-btn" onclick="getLocation()">
+            📍 Detect Location
+        </button>
+
+    </div>
+
+
+    <div class="weather-layout">
+
+        <div class="weather-main">
+
+            <div class="weather-location">
+                📍 <span id="locationName">Vijayawada, Andhra Pradesh</span>
+            </div>
+
+            <div class="temperature-row">
+
+                <strong id="temperature">29°</strong>
+
+                <div>
+                    <h3>Partly Cloudy</h3>
+                    <p>Feels like 31°C</p>
+                </div>
+
+            </div>
+
+            <div class="weather-stats">
+
+                <div>
+                    <span>💧</span>
+                    <small>Humidity</small>
+                    <b id="humidity">72%</b>
+                </div>
+
+                <div>
+                    <span>💨</span>
+                    <small>Wind</small>
+                    <b id="wind">12 km/h</b>
+                </div>
+
+                <div>
+                    <span>🌧️</span>
+                    <small>Rain</small>
+                    <b id="rain">20%</b>
+                </div>
+
+                <div>
+                    <span>☀️</span>
+                    <small>UV</small>
+                    <b>6</b>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="weather-advice">
+
+            <div class="weather-advice-title">
+                <span>🌾</span>
+
+                <div>
+                    <b>Farm weather advice</b>
+                    <small>Next 24 hours</small>
+                </div>
+            </div>
+
+            <div class="weather-message">
+                <strong>✓ Good conditions</strong>
+
+                <p>
+                    Current weather is suitable for most
+                    routine field activities.
+                </p>
+            </div>
+
+            <div class="weather-warning">
+                ⚠️ Avoid spraying immediately before rainfall.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SCANNER -->
+
+<section id="scanner" class="scanner-section">
+
+    <div class="section-head">
+
+        <div>
+            <span class="eyebrow">AI CROP SCANNER</span>
+
+            <h2>Check your crop</h2>
+
+            <p>
+                Upload a clear photo and describe what you see.
+            </p>
+        </div>
+
+        <div class="ai-status">
+            ✨ Vision + Symptoms
+        </div>
+
+    </div>
+
+
+    <div class="scanner-grid">
+
+        <!-- INPUT -->
+
+        <div class="scanner-card">
+
+            <div
+                class="drop-zone"
+                id="dropZone"
+                onclick="document.getElementById('cropImage').click()"
+            >
+
+                <input
+                    id="cropImage"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                >
+
+                <div id="uploadMessage">
+
+                    <div class="camera-icon">📷</div>
+
+                    <h3>Upload crop photo</h3>
+
+                    <p>
+                        Take a clear picture of the affected leaf.
+                    </p>
+
+                    <small>
+                        JPG, PNG or WEBP • Maximum 10 MB
+                    </small>
+
+                </div>
+
+                <img
+                    id="preview"
+                    class="preview"
+                    alt="Crop preview"
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>What crop is this?</label>
+
+                <select id="crop">
+
+                    <option value="rice">🌾 Rice</option>
+                    <option value="tomato">🍅 Tomato</option>
+                    <option value="cotton">🌿 Cotton</option>
+                    <option value="chilli">🌶️ Chilli</option>
+                    <option value="maize">🌽 Maize</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>What are you noticing?</label>
+
+                <div class="symptoms">
+
+                    <button type="button" data-symptom="yellow">
+                        🟡 Yellow leaves
+                    </button>
+
+                    <button type="button" data-symptom="spots">
+                        🟤 Leaf spots
+                    </button>
+
+                    <button type="button" data-symptom="curl">
+                        🌀 Leaf curling
+                    </button>
+
+                    <button type="button" data-symptom="dry">
+                        🥀 Dry/brown
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="voice-input-box">
+
+                <div>
+
+                    <b>🎙️ Describe by voice</b>
+
+                    <small id="voiceText">
+                        Select your language below.
+                    </small>
+
+                </div>
+
+                <button onclick="startRecognition()">
+                    Start
+                </button>
+
+            </div>
+
+
+            <button
+                class="analyze-btn"
+                onclick="analyzeCrop()"
+            >
+                ✨ Analyze My Crop
+            </button>
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div class="result-card">
+
+            <div id="emptyState" class="empty-state">
+
+                <div>🌱</div>
+
+                <h3>Diagnosis appears here</h3>
+
+                <p>
+                    Upload a crop image and select symptoms
+                    to receive an advisory.
+                </p>
+
+            </div>
+
+
+            <div id="result" class="result" hidden>
+
+                <div class="result-header">
+
+                    <div>
+
+                        <span class="detection-label">
+                            ✓ POSSIBLE CONDITION
+                        </span>
+
+                        <h2 id="disease">
+                            Rice Leaf Blast
+                        </h2>
+
+                        <small>
+                            AI assessment
+                        </small>
+
+                    </div>
+
+                    <div class="confidence">
+                        <b id="confidence">94%</b>
+                        <span>confidence</span>
+                    </div>
+
+                </div>
+
+
+                <div class="severity-row">
+
+                    <span>Severity</span>
+
+                    <b id="severity">
+                        Moderate
+                    </b>
+
+                    <div class="severity-line">
+                        <div></div>
+                    </div>
+
+                </div>
+
+
+                <div class="cause-box">
+
+                    <span>🔎</span>
+
+                    <div>
+
+                        <b>Possible reason</b>
+
+                        <p id="cause">
+                            Conditions appear consistent with
+                            a fungal leaf disease.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <h3 class="result-title">
+                    Recommended next steps
+                </h3>
+
+
+                <div class="recommendations">
+
+                    <div>
+                        <span>01</span>
+                        <p>Remove severely affected leaves where practical.</p>
+                    </div>
+
+                    <div>
+                        <span>02</span>
+                        <p>Improve field ventilation and avoid unnecessary leaf wetness.</p>
+                    </div>
+
+                    <div>
+                        <span>03</span>
+                        <p>Follow locally approved crop-protection guidance if treatment is required.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="important-note">
+
+                    ⚠️
+                    <span>
+                        This is an AI screening result, not a laboratory diagnosis.
+                        Confirm serious outbreaks with a qualified agricultural expert.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SPRAY ADVISORY -->
+
+<section class="advisory">
+
+    <div class="advisory-header">
+
+        <div>
+
+            <span class="eyebrow">
+                CLIMATE SMART DECISION
+            </span>
+
+            <h2>When should you act?</h2>
+
+        </div>
+
+        <span class="safe-label">✓ WEATHER SAFE</span>
+
+    </div>
+
+
+    <div class="advisory-content">
+
+        <div class="spray-window">
+
+            <div class="large-icon">💧</div>
+
+            <div>
+
+                <small>RECOMMENDED WINDOW</small>
+
+                <h2>Tomorrow • 6:00–8:00 AM</h2>
+
+                <p>
+                    Low rainfall probability and moderate
+                    wind are expected during this period.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <span>NOW</span>
+                <i class="good-dot"></i>
+                <b>Good</b>
+            </div>
+
+            <div class="timeline-item">
+                <span>6 AM</span>
+                <i class="good-dot"></i>
+                <b>Best</b>
+            </div>
+
+            <div class="timeline-item">
+                <span>12 PM</span>
+                <i class="warning-dot"></i>
+                <b>Warm</b>
+            </div>
+
+            <div class="timeline-item">
+                <span>6 PM</span>
+                <i class="good-dot"></i>
+                <b>Good</b>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AI ASSISTANT -->
+
+<section id="assistant" class="assistant-section">
+
+    <div class="section-head">
+
+        <div>
+
+            <span class="eyebrow">FARMER VOICE ASSISTANT</span>
+
+            <h2>Ask AgriShield anything</h2>
+
+            <p>
+                Speak or type your farming question in your preferred language.
+            </p>
+
+        </div>
+
+        <div class="language-selector">
+
+            <button
+                class="lang active"
+                data-lang="en-IN"
+            >
+                English
+            </button>
+
+            <button
+                class="lang"
+                data-lang="te-IN"
+            >
+                తెలుగు
+            </button>
+
+            <button
+                class="lang"
+                data-lang="hi-IN"
+            >
+                हिन्दी
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="assistant-box">
+
+        <div class="assistant-avatar">
+            🌾
+        </div>
+
+
+        <div class="assistant-main">
+
+            <div class="assistant-status">
+                <span></span>
+                AgriShield AI Assistant
+            </div>
+
+
+            <div id="assistantResponse" class="assistant-response">
+
+                Hello! I can help you understand
+                crop symptoms, weather conditions,
+                irrigation and general farm management.
+
+                <br><br>
+
+                You can speak or type your question below.
+
+            </div>
+
+
+            <div class="suggestions">
+
+                <button onclick="askSuggestion('My rice leaves are turning yellow')">
+                    🌾 Yellow rice leaves
+                </button>
+
+                <button onclick="askSuggestion('Is it safe to spray today?')">
+                    💧 Spray today?
+                </button>
+
+                <button onclick="askSuggestion('My crop has brown spots')">
+                    🟤 Brown spots
+                </button>
+
+            </div>
+
+
+            <div class="assistant-input">
+
+                <input
+                    id="question"
+                    type="text"
+                    placeholder="Type your farming question..."
+                >
+
+                <button
+                    class="mic-btn"
+                    onclick="startAssistantVoice()"
+                    title="Speak"
+                >
+                    🎙️
+                </button>
+
+                <button
+                    class="send-btn"
+                    onclick="askAssistant()"
+                >
+                    ➤
+                </button>
+
+            </div>
+
+            <small class="voice-note">
+                🎙️ Voice recognition works best in a quiet environment.
+            </small>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <div class="section-head">
+
+        <div>
+
+            <span class="eyebrow">BUILT FOR FARMERS</span>
+
+            <h2>One simple farming companion</h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <span>📷</span>
+            <h3>Crop Vision</h3>
+            <p>Screen crop photos for possible diseases and stress symptoms.</p>
+        </div>
+
+        <div class="feature">
+            <span>🌦️</span>
+            <h3>Weather Intelligence</h3>
+            <p>Understand weather conditions before spraying or field activity.</p>
+        </div>
+
+        <div class="feature">
+            <span>🗣️</span>
+            <h3>Local Languages</h3>
+            <p>Interact with the assistant in English, Telugu or Hindi.</p>
+        </div>
+
+        <div class="feature">
+            <span>🔔</span>
+            <h3>Action Alerts</h3>
+            <p>Get simple reminders about important crop-care decisions.</p>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-brand">
+
+        <div class="brand-logo">🌾</div>
+
+        <div>
+            <h3>AgriShield AI</h3>
+            <p>Technology for resilient farming.</p>
+        </div>
+
+    </div>
+
+    <p>
+        AI • Agriculture • Climate Resilience • Food Security
+    </p>
+
+</footer>
+
+
+<div id="toast"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
